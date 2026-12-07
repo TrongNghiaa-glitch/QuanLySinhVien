@@ -58,7 +58,7 @@ def index():
 
     # Xử lý GET: Lấy tham số page từ URL (mặc định trang 1, 5 sinh viên/trang)
     page = request.args.get("page", 1, type=int)
-    query = db.select(Student).order_by(Student.id.desc())
+    query = db.select(Student).order_by(Student.id.asc())
     pagination = db.paginate(query, page=page, per_page=5, error_out=False)
 
     return render_template("students.html", pagination=pagination)
